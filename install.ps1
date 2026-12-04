@@ -1,6 +1,6 @@
 ﻿param(
     [string]$Repo = "arikatuo/tappet",
-    [string]$InstallDir = "$env:LOCALAPPDATA\TapPet"
+    [string]$InstallDir = (Join-Path ([Environment]::GetFolderPath("Desktop")) "拍拍桌宠")
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,16 +44,6 @@ if (-not (Test-Path $exePath)) {
     throw "解压完成但未找到 拍拍桌宠.exe"
 }
 
-# Create Desktop shortcut
-try {
-    $desktop = [Environment]::GetFolderPath("Desktop")
-    $ws = New-Object -ComObject WScript.Shell
-    $sc = $ws.CreateShortcut((Join-Path $desktop "拍拍桌宠.lnk"))
-    $sc.TargetPath = $exePath
-    $sc.WorkingDirectory = $InstallDir
-    $sc.IconLocation = "$exePath,0"
-    $sc.Save()
-} catch {}
-
-Write-Host "安装完成！正在启动 拍拍桌宠..." -ForegroundColor Green
+Write-Host "安装完成！已放到：$InstallDir（整个文件夹绿色便携，可随意移动到任意位置）" -ForegroundColor Green
+Write-Host "正在启动 拍拍桌宠..." -ForegroundColor Green
 Start-Process -FilePath $exePath -WorkingDirectory $InstallDir
