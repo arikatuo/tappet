@@ -41,4 +41,4 @@ irm https://raw.githubusercontent.com/arikatuo/tappet/main/install.ps1 | iex
 
 ## 联系与反馈
 
-- 定制皮肤 / 语音包、Bug 反馈、功能建议：`hello@tappet.dev`
+- 定制皮肤 / 语音包、Bug 反馈、功能建议：`3869675431@qq.com`
